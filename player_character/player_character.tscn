@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://30hcqubn4cei"]
+
+[ext_resource type="Script" uid="uid://db4wc2tj3k0qx" path="res://player_character/player_character.gd" id="1_v4vvu"]
+[ext_resource type="AudioStream" uid="uid://binsjtmyyoy8p" path="res://audio/350875__cabled_mess__coin_c_07.wav" id="2_5l2xy"]
+[ext_resource type="PackedScene" uid="uid://dtrkm2ucusnkj" path="res://ui/hud.tscn" id="2_v4vvu"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_m4odr"]
+height = 1.9
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_m4odr"]
+height = 1.9
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5lt6y"]
+size = Vector3(1.9, 1, 0.6)
+
+[node name="PlayerCharacter" type="CharacterBody3D" unique_id=462166391]
+floor_stop_on_slope = false
+floor_max_angle = 1.134464
+script = ExtResource("1_v4vvu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1929578209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("CapsuleShape3D_m4odr")
+
+[node name="Head" type="Node3D" parent="." unique_id=2034980840]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5885713, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1338948082]
+unique_name_in_owner = true
+
+[node name="SFX" type="AudioStreamPlayer3D" parent="." unique_id=814568894]
+unique_name_in_owner = true
+volume_db = -28.0
+max_polyphony = 10
+area_mask = 1
+
+[node name="CollectAudio" type="AudioStreamPlayer3D" parent="." unique_id=1815567219]
+stream = ExtResource("2_5l2xy")
+volume_db = -20.0
+max_polyphony = 10
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1235609622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+mesh = SubResource("CapsuleMesh_m4odr")
+
+[node name="HUD" parent="." unique_id=1049661383 instance=ExtResource("2_v4vvu")]
+focus_behavior_recursive = 1
+
+[node name="walldetection" type="ShapeCast3D" parent="." unique_id=113218591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_5lt6y")
+target_position = Vector3(0, 0, 0)
+
+[node name="leftwall" type="RayCast3D" parent="." unique_id=22683364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+target_position = Vector3(-1.5, 0, 0)
+
+[node name="rightwall" type="RayCast3D" parent="." unique_id=1767912799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+target_position = Vector3(1.5, 0, 0)

@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://by4eg2ee6c2x8"]
+
+[ext_resource type="Script" uid="uid://iv5ngx6dprdg" path="res://scenes/game_objects/level.gd" id="1_02ech"]
+[ext_resource type="PackedScene" uid="uid://30hcqubn4cei" path="res://player_character/player_character.tscn" id="2_e2cx2"]
+[ext_resource type="PackedScene" uid="uid://4ixv5oyrpb2a" path="res://scenes/game_objects/RespawnPoint.tscn" id="3_0dsgv"]
+[ext_resource type="PackedScene" uid="uid://b2hfce2vvgdfo" path="res://scenes/game_objects/CollectiblesContainer.tscn" id="4_i1jhi"]
+[ext_resource type="PackedScene" uid="uid://b28fy0s6de61l" path="res://scenes/game_objects/Collectible.tscn" id="5_fd74q"]
+[ext_resource type="PackedScene" uid="uid://dssnt2ub7fl00" path="res://scenes/game_objects/Goal.tscn" id="6_4vmww"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_etaa8"]
+
+[sub_resource type="Sky" id="Sky_a8w1e"]
+sky_material = SubResource("ProceduralSkyMaterial_etaa8")
+
+[sub_resource type="Environment" id="Environment_40fxg"]
+background_mode = 2
+sky = SubResource("Sky_a8w1e")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_70mls"]
+transparency = 1
+albedo_color = Color(1, 0, 0, 0.1764706)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8pwct"]
+material = SubResource("StandardMaterial3D_70mls")
+size = Vector2(1000, 1000)
+
+[node name="Workshop" type="Node3D" unique_id=813747331]
+script = ExtResource("1_02ech")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1002768971]
+environment = SubResource("Environment_40fxg")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=174871074]
+transform = Transform3D(-0.96592593, -0.18301255, 0.1830126, 0.24999994, -0.476727, 0.8427524, -0.066987395, 0.85978925, 0.50623596, 0, 22, 0)
+light_color = Color(1, 0.81333333, 0.72, 1)
+shadow_enabled = true
+
+[node name="PlayerCharacter" parent="." unique_id=462166391 instance=ExtResource("2_e2cx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+metadata/_edit_lock_ = true
+
+[node name="RespawnPoint" parent="." unique_id=205307344 instance=ExtResource("3_0dsgv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+metadata/_edit_lock_ = true
+
+[node name="CollectiblesContainer" parent="." unique_id=420600606 instance=ExtResource("4_i1jhi")]
+
+[node name="Collectible" parent="CollectiblesContainer" unique_id=1537970491 instance=ExtResource("5_fd74q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.1072781, -40)
+metadata/_edit_lock_ = true
+
+[node name="Collectible2" parent="CollectiblesContainer" unique_id=827547532 instance=ExtResource("5_fd74q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.1072781, -12)
+metadata/_edit_lock_ = true
+
+[node name="Collectible3" parent="CollectiblesContainer" unique_id=1652555535 instance=ExtResource("5_fd74q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.107278, -26)
+metadata/_edit_lock_ = true
+
+[node name="Goal" parent="." unique_id=2059286352 instance=ExtResource("6_4vmww")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0000076, 2.2883415, -55.86171)
+metadata/_edit_lock_ = true
+
+[node name="DeathFloor" type="MeshInstance3D" parent="." unique_id=539358872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -40, 0)
+mesh = SubResource("PlaneMesh_8pwct")
+metadata/_edit_lock_ = true
+
+[node name="Level" type="Node" parent="." unique_id=1142732765]

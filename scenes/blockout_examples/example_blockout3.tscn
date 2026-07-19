@@ -1,0 +1,732 @@
+[gd_scene format=3 uid="uid://swyhhfcf0ewo"]
+
+[ext_resource type="Script" uid="uid://iv5ngx6dprdg" path="res://scenes/game_objects/level.gd" id="1_mvhba"]
+[ext_resource type="PackedScene" uid="uid://30hcqubn4cei" path="res://player_character/player_character.tscn" id="2_ri5xs"]
+[ext_resource type="PackedScene" uid="uid://4ixv5oyrpb2a" path="res://scenes/game_objects/RespawnPoint.tscn" id="3_d7jgt"]
+[ext_resource type="PackedScene" uid="uid://b2hfce2vvgdfo" path="res://scenes/game_objects/CollectiblesContainer.tscn" id="4_slja1"]
+[ext_resource type="PackedScene" uid="uid://b28fy0s6de61l" path="res://scenes/game_objects/Collectible.tscn" id="5_stpll"]
+[ext_resource type="PackedScene" uid="uid://dssnt2ub7fl00" path="res://scenes/game_objects/Goal.tscn" id="6_ks3an"]
+[ext_resource type="Shader" uid="uid://52qsrnvbjq65" path="res://shaders/grid.gdshader" id="7_6u2ws"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nbl8d"]
+sky_top_color = Color(0.042293884, 0.45728362, 0.78664553, 1)
+sky_horizon_color = Color(0.4166344, 0.7042219, 0.7816999, 1)
+
+[sub_resource type="Sky" id="Sky_a8w1e"]
+sky_material = SubResource("ProceduralSkyMaterial_nbl8d")
+
+[sub_resource type="Environment" id="Environment_raugq"]
+background_mode = 2
+sky = SubResource("Sky_a8w1e")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_70mls"]
+transparency = 1
+albedo_color = Color(1, 0, 0, 0.1764706)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ec4xk"]
+material = SubResource("StandardMaterial3D_70mls")
+size = Vector2(1000, 1000)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kqrl0"]
+render_priority = 0
+shader = ExtResource("7_6u2ws")
+shader_parameter/lightColor = Color(0.24115604, 0.24115604, 0.24115604, 1)
+shader_parameter/darkColor = Color(0.19793725, 0.19793722, 0.19793722, 1)
+shader_parameter/borderColor = Color(0, 0, 0, 1)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_m4odr"]
+
+[node name="BlockoutChallenge2" type="Node3D" unique_id=1719601380]
+script = ExtResource("1_mvhba")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1917061914]
+environment = SubResource("Environment_raugq")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1153033052]
+transform = Transform3D(0.9485881, -0.3140364, -0.039517213, 0.19975966, 0.49714938, 0.84435695, -0.24551289, -0.8088409, 0.53432184, 0, 22, 0)
+shadow_enabled = true
+
+[node name="PlayerCharacter" parent="." unique_id=462166391 instance=ExtResource("2_ri5xs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+metadata/_edit_lock_ = true
+
+[node name="RespawnPoint" parent="." unique_id=205307344 instance=ExtResource("3_d7jgt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+metadata/_edit_lock_ = true
+
+[node name="CollectiblesContainer" parent="." unique_id=420600606 instance=ExtResource("4_slja1")]
+
+[node name="Collectible" parent="CollectiblesContainer" unique_id=1537970491 instance=ExtResource("5_stpll")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 7.107278, -21)
+metadata/_edit_lock_ = true
+
+[node name="Collectible2" parent="CollectiblesContainer" unique_id=1714381858 instance=ExtResource("5_stpll")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 7.107278, -23)
+metadata/_edit_lock_ = true
+
+[node name="Collectible3" parent="CollectiblesContainer" unique_id=1264420524 instance=ExtResource("5_stpll")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 7.107278, -25)
+metadata/_edit_lock_ = true
+
+[node name="Collectible13" parent="CollectiblesContainer" unique_id=2079044291 instance=ExtResource("5_stpll")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 5.107278, -21)
+metadata/_edit_lock_ = true
+
+[node name="Collectible14" parent="CollectiblesContainer" unique_id=1181197888 instance=ExtResource("5_stpll")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 4.80847, -23)
+metadata/_edit_lock_ = true
+
+[node name="Collectible15" parent="CollectiblesContainer" unique_id=1170623174 instance=ExtResource("5_stpll")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 4.5089116, -25)
+metadata/_edit_lock_ = true
+
+[node name="Collectible16" parent="CollectiblesContainer" unique_id=1422919770 instance=ExtResource("5_stpll")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -14, 5.6626587, -80)
+metadata/_edit_lock_ = true
+
+[node name="Collectible17" parent="CollectiblesContainer" unique_id=847693205 instance=ExtResource("5_stpll")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -14, 5.1246023, -78)
+metadata/_edit_lock_ = true
+
+[node name="Collectible18" parent="CollectiblesContainer" unique_id=1861297979 instance=ExtResource("5_stpll")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -14, 4.5089116, -76)
+metadata/_edit_lock_ = true
+
+[node name="Collectible4" parent="CollectiblesContainer" unique_id=1343550357 instance=ExtResource("5_stpll")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -1.8927221, -79)
+metadata/_edit_lock_ = true
+
+[node name="Collectible5" parent="CollectiblesContainer" unique_id=1105244490 instance=ExtResource("5_stpll")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -1.8927221, -81)
+metadata/_edit_lock_ = true
+
+[node name="Collectible6" parent="CollectiblesContainer" unique_id=1836513255 instance=ExtResource("5_stpll")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -1.8927221, -83)
+metadata/_edit_lock_ = true
+
+[node name="Collectible7" parent="CollectiblesContainer" unique_id=18381547 instance=ExtResource("5_stpll")]
+transform = Transform3D(2.9802322e-08, 0, 1, 0, 1, 0, -1, 0, 2.9802322e-08, 29, 12.107277, -99)
+metadata/_edit_lock_ = true
+
+[node name="Collectible8" parent="CollectiblesContainer" unique_id=1120932663 instance=ExtResource("5_stpll")]
+transform = Transform3D(2.9802322e-08, 0, 1, 0, 1, 0, -1, 0, 2.9802322e-08, 27, 12.107277, -99)
+metadata/_edit_lock_ = true
+
+[node name="Collectible9" parent="CollectiblesContainer" unique_id=315860770 instance=ExtResource("5_stpll")]
+transform = Transform3D(2.9802322e-08, 0, 1, 0, 1, 0, -1, 0, 2.9802322e-08, 25, 12.107277, -99)
+metadata/_edit_lock_ = true
+
+[node name="Collectible10" parent="CollectiblesContainer" unique_id=1802430533 instance=ExtResource("5_stpll")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -43, 9.107278, -121)
+metadata/_edit_lock_ = true
+
+[node name="Collectible11" parent="CollectiblesContainer" unique_id=1803726737 instance=ExtResource("5_stpll")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -41, 9.107278, -121)
+metadata/_edit_lock_ = true
+
+[node name="Collectible12" parent="CollectiblesContainer" unique_id=1925321127 instance=ExtResource("5_stpll")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -39, 9.107278, -121)
+metadata/_edit_lock_ = true
+
+[node name="Goal" parent="." unique_id=2059286352 instance=ExtResource("6_ks3an")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9999924, 14.2883415, -126.86171)
+metadata/_edit_lock_ = true
+
+[node name="DeathFloor" type="MeshInstance3D" parent="." unique_id=1780560952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -40, 0)
+mesh = SubResource("PlaneMesh_ec4xk")
+metadata/_edit_lock_ = true
+
+[node name="Level" type="Node" parent="." unique_id=163552119]
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Level" unique_id=1552148595]
+transform = Transform3D(1, 0, 0, 0, 0.983804, 0.17924814, 0, -0.17924814, 0.983804, -26, 4.3179536, -22.5)
+use_collision = true
+size = Vector3(7, 1, 8)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Level" unique_id=2090480037]
+transform = Transform3D(-4.2221956e-08, 0.42776757, -0.9038888, 1.1313338e-08, 0.9038887, 0.42776754, 0.9999999, 7.835182e-09, -4.3003432e-08, -17.29055, 2.5082982, -5.1544065)
+use_collision = true
+size = Vector3(7, 1, 12)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Level" unique_id=938660050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 5.026848, -10.1544075)
+use_collision = true
+size = Vector3(7, 1, 17)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Level" unique_id=1081192668]
+transform = Transform3D(-4.222196e-08, -0.25881904, -0.9659258, -1.131334e-08, 0.9659258, -0.25881904, 1, 0, -4.371139e-08, -14.160221, 7.243847, -15.1544075)
+use_collision = true
+size = Vector3(7, 1, 17)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Level" unique_id=1281585144]
+transform = Transform3D(1.9106853e-15, 4.371138e-08, -0.9999998, 0.9999999, -4.3711374e-08, 0, -4.3711385e-08, -0.99999994, -4.3711385e-08, 3.500003, 10.182734, -11.000002)
+use_collision = true
+size = Vector3(8, 1, 24)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="Level" unique_id=1056514472]
+transform = Transform3D(-4.3711374e-08, -0.9999999, 1.3040314e-36, 0.9999999, -4.3711367e-08, 1.5529401e-22, -3.552713e-15, 7.1054274e-15, 0.99999976, 37.166668, 15.100294, -80.35259)
+use_collision = true
+size = Vector3(8, 1, 24)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="Level" unique_id=1485575595]
+transform = Transform3D(1.7763568e-15, -2.9802322e-08, -0.9999998, 0.9999999, -4.3711363e-08, 3.1058804e-22, -4.371137e-08, -1, 4.4703484e-08, 3.166668, 16.600294, -84.35259)
+use_collision = true
+size = Vector3(11, 1, 24)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D37" type="CSGBox3D" parent="Level" unique_id=692763087]
+transform = Transform3D(-4.3711367e-08, -1, 8.8414865e-08, 0.9999999, -4.371136e-08, 1.5176938e-22, 1.3432799e-16, 7.351372e-08, 0.9999998, 7.1666684, 15.600294, -62.352592)
+use_collision = true
+size = Vector3(13, 1, 8)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D38" type="CSGBox3D" parent="Level" unique_id=1432521957]
+transform = Transform3D(-4.3711367e-08, -1, 8.8414865e-08, 0.9999999, -4.371136e-08, 1.5176938e-22, 1.3432799e-16, 7.351372e-08, 0.9999998, 13.166668, 12.600294, -69.35259)
+use_collision = true
+size = Vector3(13, 1, 8)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D39" type="CSGBox3D" parent="Level" unique_id=1093165002]
+transform = Transform3D(-4.3711367e-08, -1, 8.8414865e-08, 0.9999999, -4.371136e-08, 1.5176938e-22, 1.3432799e-16, 7.351372e-08, 0.9999998, 7.166668, 9.600294, -74.35259)
+use_collision = true
+size = Vector3(13, 1, 8)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D40" type="CSGBox3D" parent="Level" unique_id=1874655344]
+transform = Transform3D(-4.3711367e-08, -1, 8.8414865e-08, 0.9999999, -4.371136e-08, 1.5176938e-22, 1.3432799e-16, 7.351372e-08, 0.9999998, 13.166668, 5.600294, -85.35259)
+use_collision = true
+size = Vector3(11, 1, 14)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Level" unique_id=56858003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 3.592863, -40.52484)
+use_collision = true
+size = Vector3(7, 1, 28)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="Level" unique_id=1056104169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 5.742708, -91.21706)
+use_collision = true
+size = Vector3(7, 1, 18)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="Level" unique_id=2026127640]
+transform = Transform3D(-4.222196e-08, 0.25881904, -0.9659258, 1.131334e-08, 0.9659258, 0.25881904, 1, 0, -4.371139e-08, 0.4787374, 2.7833264, -96.71706)
+use_collision = true
+size = Vector3(7, 1, 23)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Level" unique_id=1149460033]
+transform = Transform3D(-1, -1.5670368e-08, 8.600688e-08, 8.099407e-09, 0.9629659, 0.2696231, -8.704677e-08, 0.2696231, -0.9629659, -14.000001, 2.7953713, -71.75924)
+use_collision = true
+size = Vector3(7, 1, 22)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Level" unique_id=873338756]
+transform = Transform3D(-1, 0, -8.742277e-08, 0, 0.99999994, 0, 8.742278e-08, 0, -0.99999994, 12, 6.682733, -21)
+use_collision = true
+size = Vector3(7, 1, 19)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Level" unique_id=9458702]
+transform = Transform3D(-1, 0, -8.742277e-08, -2.2626676e-08, 0.96592563, 0.258819, 8.444391e-08, 0.258819, -0.96592563, 11.999998, 9.15855, -39.805702)
+use_collision = true
+size = Vector3(7, 1, 19)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="Level" unique_id=395069029]
+transform = Transform3D(-1, -1.231911e-16, -8.742276e-08, 1.7763568e-15, 0.9999999, 2.9802322e-08, 8.742277e-08, 2.9802322e-08, -0.9999999, 11.999997, 11.600294, -56.852585)
+use_collision = true
+size = Vector3(7, 1, 6)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="Level" unique_id=1444657879]
+transform = Transform3D(-1, -1.231911e-16, -8.742276e-08, 1.7763568e-15, 0.9999999, 2.9802322e-08, 8.742277e-08, 2.9802322e-08, -0.9999999, 22.999996, 11.600294, -56.852585)
+use_collision = true
+size = Vector3(7, 1, 6)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="Level" unique_id=1199228042]
+transform = Transform3D(1.3113416e-07, 2.9802322e-08, -0.9999999, 1.7763575e-15, 0.9999999, 2.9802322e-08, 1, -1.1795098e-15, 1.3113414e-07, 28.666664, 11.600294, -88.352585)
+use_collision = true
+size = Vector3(8, 1, 16)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="Level" unique_id=362055920]
+transform = Transform3D(1.3113416e-07, 2.9802322e-08, -0.9999999, 1.7763575e-15, 0.9999999, 2.9802322e-08, 1, -1.1795098e-15, 1.3113414e-07, -31.333336, 11.600294, -88.352585)
+use_collision = true
+size = Vector3(8, 1, 16)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="Level" unique_id=1078623965]
+transform = Transform3D(-1, -1.2319067e-16, -8.742276e-08, 1.776358e-15, 0.9999999, 2.9802322e-08, 8.742277e-08, 2.9802322e-08, -0.9999999, -35.333336, 11.600294, -96.852585)
+use_collision = true
+size = Vector3(8, 1, 9)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D36" type="CSGBox3D" parent="Level" unique_id=2024190788]
+transform = Transform3D(-0.9659258, 0.25881898, -7.673049e-08, 0.25881904, 0.96592563, 5.1413508e-08, 8.742277e-08, 2.9802326e-08, -1, -9.24645, 14.981979, -96.852585)
+use_collision = true
+size = Vector3(10, 1, 9)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D24" type="CSGBox3D" parent="Level" unique_id=498951459]
+transform = Transform3D(-0.9659258, -0.258819, -9.215731e-08, -0.25881904, 0.9659257, 6.1601586e-09, 8.742276e-08, 2.9802322e-08, -0.9999999, -22.510593, 13.946703, -96.852585)
+use_collision = true
+size = Vector3(18, 1, 9)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="Level" unique_id=1874595618]
+transform = Transform3D(1.3113416e-07, 2.9802322e-08, -0.9999999, 1.7763575e-15, 0.9999999, 2.9802322e-08, 1, -1.1795098e-15, 1.3113414e-07, 33.666668, 11.600294, -62.352585)
+use_collision = true
+size = Vector3(18, 1, 6)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Level" unique_id=1879362310]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.9999999, 0, -0.99999994, 0, -4.371139e-08, 32.5, 11.682734, -98.5)
+use_collision = true
+size = Vector3(7, 1, 19)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D34" type="CSGBox3D" parent="Level" unique_id=295558488]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.9999999, 0, -0.99999994, 0, -4.371139e-08, 5.3528857, 8.865746, -111.5)
+use_collision = true
+size = Vector3(7, 1, 9)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D27" type="CSGBox3D" parent="Level" unique_id=1499143680]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.9999999, 0, -0.99999994, 0, -4.371139e-08, 32.5, 11.682734, -98.5)
+use_collision = true
+size = Vector3(7, 1, 19)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D28" type="CSGBox3D" parent="Level" unique_id=1285843418]
+transform = Transform3D(-0.9999999, 0, -8.742276e-08, 0, 0.9999999, 0, 8.742276e-08, 0, -0.9999999, 38.5, 21.182732, -121.45448)
+use_collision = true
+size = Vector3(7, 1, 6)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D29" type="CSGBox3D" parent="Level" unique_id=1556434362]
+transform = Transform3D(-0.9999999, 0, -8.742276e-08, 0, 0.9999999, 0, 8.742276e-08, 0, -0.9999999, 35.5, 21.182732, -131.45448)
+use_collision = true
+size = Vector3(7, 1, 6)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D30" type="CSGBox3D" parent="Level" unique_id=1343947394]
+transform = Transform3D(-0.9999999, 0, -8.742276e-08, 0, 0.9999999, 0, 8.742276e-08, 0, -0.9999999, 25.5, 21.182732, -136.45448)
+use_collision = true
+size = Vector3(7, 1, 6)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D31" type="CSGBox3D" parent="Level" unique_id=2039405870]
+transform = Transform3D(-0.9999999, 0, -8.742276e-08, 0, 0.9999999, 0, 8.742276e-08, 0, -0.9999999, 14.5, 21.182732, -136.45448)
+use_collision = true
+size = Vector3(7, 1, 6)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D26" type="CSGBox3D" parent="Level" unique_id=154999911]
+transform = Transform3D(-0.9999999, 0, -8.7422755e-08, -4.3711378e-08, 0.86602527, 0.49999994, 7.5710325e-08, 0.49999994, -0.86602527, 38.5, 16.49972, -110.47724)
+use_collision = true
+size = Vector3(7, 1, 19)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D25" type="CSGBox3D" parent="Level" unique_id=1660143133]
+transform = Transform3D(-4.371138e-08, 0, 0.9999999, -0.99999994, -4.3711385e-08, -4.3711385e-08, 4.371138e-08, -0.9999998, 1.9106853e-15, 16, 16.682734, -102.5)
+use_collision = true
+size = Vector3(11, 1, 14)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D33" type="CSGBox3D" parent="Level" unique_id=373072651]
+transform = Transform3D(-4.371138e-08, 0, 0.9999999, -0.99999994, -4.3711385e-08, -4.3711385e-08, 4.371138e-08, -0.9999998, 1.9106853e-15, -5.5, 13.682734, -115.5)
+use_collision = true
+size = Vector3(11, 1, 17)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D35" type="CSGBox3D" parent="Level" unique_id=730579614]
+transform = Transform3D(-4.371138e-08, 0, 0.9999999, -0.99999994, -4.3711385e-08, -4.3711385e-08, 4.371138e-08, -0.9999998, 1.9106853e-15, -24, 13.682734, -109.5)
+use_collision = true
+size = Vector3(11, 1, 26)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Level" unique_id=807374902]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.9999999, 0, -0.99999994, 0, -4.371139e-08, -42, 8.682734, -120.5)
+use_collision = true
+size = Vector3(7, 1, 8)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D32" type="CSGBox3D" parent="Level" unique_id=1535387769]
+transform = Transform3D(-3.7855166e-08, 0.4999999, 0.86602527, 2.1855692e-08, 0.86602527, -0.49999997, -0.9999999, 0, -4.371138e-08, 17.397114, 4.4327335, -111.5)
+use_collision = true
+size = Vector3(7, 1, 18)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Level" unique_id=1011514105]
+transform = Transform3D(-4.371139e-08, 0, 0.99999994, 0, 0.9999999, 0, -0.99999994, 0, -4.371139e-08, -2.0000002, 11.682734, -135)
+use_collision = true
+size = Vector3(22, 1, 12)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="Bounds" type="Node3D" parent="Level" unique_id=1574672799]
+metadata/_edit_lock_ = true
+
+[node name="Bounds" type="StaticBody3D" parent="Level/Bounds" unique_id=946244890]
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level/Bounds/Bounds" unique_id=584428530]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 2)
+shape = SubResource("WorldBoundaryShape3D_m4odr")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Level/Bounds/Bounds" unique_id=1638307178]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, 42, 0, -78)
+shape = SubResource("WorldBoundaryShape3D_m4odr")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Level/Bounds/Bounds" unique_id=1575815807]
+transform = Transform3D(1.3113416e-07, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, -1.3113416e-07, -5.7320566e-15, -52, 0, -78)
+shape = SubResource("WorldBoundaryShape3D_m4odr")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Level/Bounds/Bounds" unique_id=2024195169]
+transform = Transform3D(-1, 8.742277e-08, 3.8213714e-15, 0, -4.371139e-08, 1, 8.742277e-08, 1, 4.371139e-08, 0, 0, -145)
+shape = SubResource("WorldBoundaryShape3D_m4odr")
+metadata/_edit_lock_ = true
+
+[node name="Building" type="Node3D" parent="Level" unique_id=1957902719]
+metadata/_edit_lock_ = true
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="Level/Building" unique_id=791575533]
+use_collision = true
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=20358619]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -53, 15, -71.5)
+use_collision = true
+size = Vector3(29, 1, 148)
+material = SubResource("ShaderMaterial_kqrl0")
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D41" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=1054808478]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, -1, -1, -4.371139e-08, 0, -4.371139e-08, 1, -4.371139e-08, -5, 15, -46.5)
+use_collision = true
+size = Vector3(29, 1, 96)
+material = SubResource("ShaderMaterial_kqrl0")
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D42" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=1557096421]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, -1, -1, -4.371139e-08, 0, -4.371139e-08, 1, -4.371139e-08, -5, 15, -92.5)
+use_collision = true
+size = Vector3(29, 1, 96)
+material = SubResource("ShaderMaterial_kqrl0")
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=1354358885]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 43, 15, -71.5)
+use_collision = true
+size = Vector3(29, 1, 148)
+material = SubResource("ShaderMaterial_kqrl0")
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=630651438]
+transform = Transform3D(-3.5527137e-15, 0, -0.99999994, -1, -4.371138e-08, 0, -4.371139e-08, 0.99999994, 0, -5.0000057, 15, 3.0000005)
+use_collision = true
+size = Vector3(29, 1, 97)
+material = SubResource("ShaderMaterial_kqrl0")
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=284260140]
+transform = Transform3D(-3.5527137e-15, 0, -0.99999994, -1, -4.371138e-08, 0, -4.371139e-08, 0.99999994, 0, -5.0000057, 15, -146)
+use_collision = true
+size = Vector3(29, 1, 97)
+material = SubResource("ShaderMaterial_kqrl0")
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=725261479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 21.5, -7)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=594359414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 26.5, -7)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=2057601697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 21.5, -11)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=1667780732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 26.5, -11)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=2007738474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 21.5, -22)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=360265120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 26.5, -22)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=387101690]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 21.5, -26)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=1347586997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 26.5, -26)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=29975610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 21.5, -38)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=2078455021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 26.5, -38)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=2052737567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 21.5, -42)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=1798639668]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 26.5, -42)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=305263081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 21.5, -53)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=667781159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 26.5, -53)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=832758451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 21.5, -57)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=47015666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 26.5, -57)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=1087669284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 21.5, -68)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=1136290799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 26.5, -68)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=949697917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 21.5, -72)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D24" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=771583862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 26.5, -72)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D25" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=486312239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 21.5, -84)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D26" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=1835686698]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 26.5, -84)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D27" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=344008861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 21.5, -88)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D28" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=592921191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 26.5, -88)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D29" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=911687138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 21.5, -100)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D30" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=743524672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 26.5, -100)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D31" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=809557222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 21.5, -104)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D32" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=1760630281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 26.5, -104)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D33" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=1264473192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 21.5, -115)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D34" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=468998357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 26.5, -115)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D35" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=1546937868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 21.5, -119)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D36" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=1427319430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 26.5, -119)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D37" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=1575044281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 21.5, -131)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D38" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=1074765388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 26.5, -131)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D39" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=1504089942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 21.5, -135)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D40" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=570380887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 26.5, -135)
+operation = 2
+size = Vector3(99, 4, 3)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D47" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=504749536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -71.5)
+use_collision = true
+size = Vector3(95, 1, 148)
+material = SubResource("ShaderMaterial_kqrl0")
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D43" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=575415786]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -36.5, 15, -93.5)
+operation = 2
+size = Vector3(4, 7, 6)
+
+[node name="CSGBox3D44" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=905532077]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -14.5, 9, -93.5)
+operation = 2
+size = Vector3(4, 7, 6)
+
+[node name="CSGBox3D45" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=1239789788]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -26.5, 7, -46.5)
+operation = 2
+size = Vector3(4, 7, 6)
+
+[node name="CSGBox3D46" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=591410555]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 12.5, 14, -46.5)
+operation = 2
+size = Vector3(4, 7, 6)
+
+[node name="CSGBox3D48" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=1755728023]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 35.5, -1.5, -37)
+operation = 2
+size = Vector3(19, 4, 14)
+
+[node name="CSGBox3D50" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=1895221957]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 29, -1.5, -83)
+operation = 2
+size = Vector3(19, 4, 29)
+
+[node name="CSGBox3D51" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=1917849924]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 34, -1.5, -53)
+operation = 2
+size = Vector3(13, 4, 19)
+
+[node name="CSGBox3D52" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=1701151625]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -43, -1.5, -86)
+operation = 2
+size = Vector3(13, 4, 19)
+
+[node name="CSGBox3D49" type="CSGBox3D" parent="Level/Building/CSGCombiner3D" unique_id=786214423]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -34, 0, -22)
+operation = 2
+size = Vector3(49, 1, 37)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Level/Building" unique_id=2085314325]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -2, 19.682734, -123.5)
+use_collision = true
+size = Vector3(12, 1, 17)
+material = SubResource("ShaderMaterial_kqrl0")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1554578910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -4)
+visible = false
+text = "Make a run-down Industrial area our character can traverse through to the goal bubble. 
+
+-Make the character jump, crouch, slide, and wall run at least once. 
+-All collectibles should be able to be reached."
+autowrap_mode = 2

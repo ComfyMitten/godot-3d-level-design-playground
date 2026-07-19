@@ -1,0 +1,245 @@
+[gd_scene format=3 uid="uid://dtrkm2ucusnkj"]
+
+[ext_resource type="Script" uid="uid://bcrimte60whei" path="res://ui/hud.gd" id="1_ne75i"]
+
+[sub_resource type="Theme" id="Theme_m4odr"]
+
+[node name="HUD" type="Control" unique_id=1049661383]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_ne75i")
+
+[node name="Speed" type="Label" parent="." unique_id=1717953646]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -42.0
+offset_right = 57.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 30
+text = "000"
+
+[node name="StaminaBar" type="ProgressBar" parent="." unique_id=270987419]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = -27.0
+offset_right = 2.0
+grow_horizontal = 2
+grow_vertical = 0
+value = 100.0
+
+[node name="Time" type="Label" parent="." unique_id=1675654159]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 20
+
+[node name="PauseMenu" type="MarginContainer" parent="." unique_id=1174194611]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(350, 200)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="PauseMenu" unique_id=1435136]
+layout_mode = 2
+theme = SubResource("Theme_m4odr")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu" unique_id=1380540798]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="PauseTitle" type="Label" parent="PauseMenu/VBoxContainer" unique_id=2066048238]
+layout_mode = 2
+text = "Game Paused"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PauseMenu/VBoxContainer" unique_id=883940907]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="CollectTitle" type="Label" parent="PauseMenu/VBoxContainer/HBoxContainer" unique_id=704327870]
+layout_mode = 2
+text = "Collectibles found:"
+
+[node name="collected" type="Label" parent="PauseMenu/VBoxContainer/HBoxContainer" unique_id=621575205]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+
+[node name="CurrentTimeTitle" type="Label" parent="PauseMenu/VBoxContainer" unique_id=1589274968]
+layout_mode = 2
+text = "Current Time Elapsed"
+horizontal_alignment = 1
+
+[node name="CurrentTime" type="Label" parent="PauseMenu/VBoxContainer" unique_id=315358373]
+unique_name_in_owner = true
+layout_mode = 2
+text = "00:00:00"
+horizontal_alignment = 1
+
+[node name="ButtonContainer" type="HBoxContainer" parent="PauseMenu/VBoxContainer" unique_id=1692156040]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="RestartPause" type="Button" parent="PauseMenu/VBoxContainer/ButtonContainer" unique_id=1538861319]
+layout_mode = 2
+text = "Restart"
+
+[node name="QuitPause" type="Button" parent="PauseMenu/VBoxContainer/ButtonContainer" unique_id=1768363358]
+layout_mode = 2
+text = "Quit"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="PauseMenu/VBoxContainer" unique_id=1574146575]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="PauseMenu/VBoxContainer/HBoxContainer2" unique_id=578693165]
+layout_mode = 2
+text = "Mouse Sensitivity"
+
+[node name="SensitivitySlider" type="HSlider" parent="PauseMenu/VBoxContainer/HBoxContainer2" unique_id=1055356250]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+max_value = 5.0
+step = 0.1
+ticks_on_borders = true
+
+[node name="SensitivtyValue" type="Label" parent="PauseMenu/VBoxContainer/HBoxContainer2" unique_id=383851950]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = "0"
+
+[node name="EndMenu" type="MarginContainer" parent="." unique_id=1146604427]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(350, 200)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="EndMenu" unique_id=1410974394]
+layout_mode = 2
+theme = SubResource("Theme_m4odr")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="EndMenu" unique_id=996050406]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="EndTitle" type="Label" parent="EndMenu/VBoxContainer" unique_id=566437601]
+layout_mode = 2
+text = "Goal Achived"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="EndMenu/VBoxContainer" unique_id=454613789]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="CollectTitle" type="Label" parent="EndMenu/VBoxContainer/HBoxContainer" unique_id=1809107776]
+layout_mode = 2
+text = "Collectibles found:"
+
+[node name="Endcollected" type="Label" parent="EndMenu/VBoxContainer/HBoxContainer" unique_id=1932839158]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+
+[node name="slash" type="Label" parent="EndMenu/VBoxContainer/HBoxContainer" unique_id=541179443]
+layout_mode = 2
+text = "/"
+
+[node name="Totalcollectibles" type="Label" parent="EndMenu/VBoxContainer/HBoxContainer" unique_id=616077650]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+
+[node name="FinalTimeTitle" type="Label" parent="EndMenu/VBoxContainer" unique_id=1222754141]
+layout_mode = 2
+text = "Time Elapsed"
+horizontal_alignment = 1
+
+[node name="FinalTime" type="Label" parent="EndMenu/VBoxContainer" unique_id=1055564132]
+unique_name_in_owner = true
+layout_mode = 2
+text = "00:00:00"
+horizontal_alignment = 1
+
+[node name="ButtonContainer" type="HBoxContainer" parent="EndMenu/VBoxContainer" unique_id=475140703]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="RestartEnd" type="Button" parent="EndMenu/VBoxContainer/ButtonContainer" unique_id=2042319590]
+layout_mode = 2
+text = "Restart"
+
+[node name="QuitEnd" type="Button" parent="EndMenu/VBoxContainer/ButtonContainer" unique_id=977121515]
+layout_mode = 2
+text = "Quit"
+
+[node name="Container" type="MarginContainer" parent="." unique_id=168060527]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -132.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Container" unique_id=886341767]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="ColletibleTitle" type="Label" parent="Container/HBoxContainer" unique_id=603235081]
+layout_mode = 2
+text = "Collectibles:"
+
+[node name="CurrentCollectibles" type="Label" parent="Container/HBoxContainer" unique_id=1543221127]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+
+[connection signal="pressed" from="PauseMenu/VBoxContainer/ButtonContainer/RestartPause" to="." method="_on_restart_pause_pressed"]
+[connection signal="pressed" from="PauseMenu/VBoxContainer/ButtonContainer/QuitPause" to="." method="_on_quit_pause_pressed"]
+[connection signal="value_changed" from="PauseMenu/VBoxContainer/HBoxContainer2/SensitivitySlider" to="." method="_on_h_slider_value_changed"]
+[connection signal="pressed" from="EndMenu/VBoxContainer/ButtonContainer/RestartEnd" to="." method="_on_restart_end_pressed"]
+[connection signal="pressed" from="EndMenu/VBoxContainer/ButtonContainer/QuitEnd" to="." method="_on_quit_end_pressed"]

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b2hfce2vvgdfo"]
+
+[ext_resource type="Script" uid="uid://bsfi8msdctioj" path="res://scenes/game_objects/collectibles_container.gd" id="1_dxvys"]
+
+[node name="CollectiblesContainer" type="Node" unique_id=420600606]
+script = ExtResource("1_dxvys")
